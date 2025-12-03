@@ -296,3 +296,43 @@ select:focus {
 input, textarea, select {
   color: #f1f5f9;   /* brighter text */
 }
+/* ✅ CONTACT FORM – MOBILE RESPONSIVE */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.contact-input,
+.contact-select,
+.contact-textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 183, 74, 0.4);
+  background: rgba(15, 23, 42, 0.75);
+  color: #f9fafb;
+  font-size: 0.95rem;
+}
+
+.contact-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-input:focus,
+.contact-select:focus,
+.contact-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(245, 183, 74, 0.25);
+}
+

@@ -967,36 +967,38 @@ function ContactSection() {
     projectType: "Web Development",
     message: "",
   });
+  const [status, setStatus] = useState("idle"); 
+// idle | sending | success | error
 
 const handleSubmit = async (e) => {
   e.preventDefault();
+  setStatus("sending");
 
   try {
-    const res = await fetch("/api/send", 
- {
+    const res = await fetch("/api/send", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(formData)
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
     });
 
     const data = await res.json();
 
     if (data.success) {
-      alert("✅ Message sent successfully!");
+      setStatus("success");
+
       setFormData({
         name: "",
         email: "",
         projectType: "Web Development",
         message: "",
       });
+
+      setTimeout(() => setStatus("idle"), 2500);
     } else {
-      alert("❌ Email failed");
+      setStatus("error");
     }
   } catch (err) {
-    console.error("FETCH ERROR:", err);
-    alert("❌ Backend not reachable");
+    setStatus("error");
   }
 };
 
@@ -1098,13 +1100,22 @@ const handleSubmit = async (e) => {
             }}
           >
             <motion.button
-              type="submit"
-              className="btn-primary"
-              whileHover={{ scale: 1.05, y: -1 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              Send Message
-            </motion.button>
+  type="submit"
+  className="btn-primary"
+  whileHover={{ scale: status === "sending" ? 1 : 1.05, y: status === "sending" ? 0 : -1 }}
+  whileTap={{ scale: status === "sending" ? 1 : 0.97 }}
+  disabled={status === "sending"}
+  style={{
+    opacity: status === "sending" ? 0.6 : 1,
+    cursor: status === "sending" ? "not-allowed" : "pointer",
+  }}
+>
+  {status === "idle" && "Send Message"}
+  {status === "sending" && "Sending..."}
+  {status === "success" && "✅ Message Sent"}
+  {status === "error" && "❌ Try Again"}
+</motion.button>
+
             <div style={{ fontSize: 11, color: "#9ca3af" }}>
               Or email us directly at{" "}
               <a
